@@ -59,7 +59,7 @@ DISABLE_GPU  = True
 # Set to None to use the FULL dataset (238k rows).
 SAMPLE_SIZE  = None
 
-K_FEATURES   = 25       # MI top-k features
+K_FEATURES   = 40       # use all features (MI selection drops DoS/DDoS discriminators)
 ADASYN_TARGET= 3000     # bring minority classes up to this count (increased)
 N_ANCHORS    = 25_000   # global backbone: stratified sample of anchor nodes
 K_ANCHOR     = 15       # k-NN among anchor nodes (dense backbone)
@@ -615,6 +615,10 @@ for run_name, cfg in configs.items():
     # ── Class weights (inverse frequency, from train labels) ───
     counts = np.bincount(y_train, minlength=num_classes).astype(float)
     cw     = torch.tensor(1.0 / np.sqrt(counts + 1e-6), dtype=torch.float)
+    # DoS (index 3) is heavily confused with DDoS — boost its weight 2x
+    # so the model is penalised more for missing DoS samples
+    dos_idx = list(label_names).index('DoS')
+    cw[dos_idx] *= 2.0
     cw     = cw / cw.sum() * num_classes
 
     # ── Train ──────────────────────────────────────────────────
