@@ -67,9 +67,9 @@ K_BRIDGE     = 5        # each non-anchor connects to k nearest anchors
 KNN_THRESH   = 0.50     # cosine similarity threshold (lowered for more edges)
 HIDDEN_DIM   = 128      # GNN hidden dimension (increased from 64)
 DROPOUT      = 0.3
-LR           = 0.001
-MAX_EPOCHS   = 200      # more epochs for full dataset
-PATIENCE     = 25
+LR           = 0.0003
+MAX_EPOCHS   = 300      # more epochs for full dataset
+PATIENCE     = 40
 
 # ── Apply GPU / output-dir settings ──────────────────────────
 import sys
