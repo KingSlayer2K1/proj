@@ -50,7 +50,7 @@ OUTPUT_DIR   = '/DATA/shourya_2211mc14/rama_hope_last_3_years-23-25/Ayush'
 
 # Dataset CSV path.
 # After uploading via WinSCP, the file should be in OUTPUT_DIR.
-DATASET_PATH = '/DATA/shourya_2211mc14/rama_hope_last_3_years-23-25/Ayush/Dataset2-CICIoT2023_part-00000-rouped_labels.csv'
+DATASET_PATH = '/DATA/shourya_2211mc14/rama_hope_last_3_years-23-25/Ayush/proj/Dataset2-CICIoT2023_part-00000-rouped_labels.csv'
 
 # Set True to force CPU (professor: "disable GPU or you may run into error").
 DISABLE_GPU  = True
@@ -301,7 +301,7 @@ def build_global_anchor_graph(X_np, y_hint=None,
     # -- Step 2: k-NN among anchors (dense backbone) ──────────────
     k_eff_intra = min(k_intra, len(anchor_idx) - 1)
     nbrs_intra  = NearestNeighbors(
-        n_neighbors=k_eff_intra + 1, metric='cosine', n_jobs=-1
+        n_neighbors=k_eff_intra + 1, metric='cosine', n_jobs=1
     ).fit(X_anchor)
     dists_a, idxs_a = nbrs_intra.kneighbors(X_anchor)
 
@@ -329,7 +329,7 @@ def build_global_anchor_graph(X_np, y_hint=None,
     n_chunks = (len(non_anchor_idx) + CHUNK - 1) // CHUNK
 
     nbrs_bridge = NearestNeighbors(
-        n_neighbors=min(k_bridge, len(anchor_idx)), metric='cosine', n_jobs=-1
+        n_neighbors=min(k_bridge, len(anchor_idx)), metric='cosine', n_jobs=1
     ).fit(X_anchor)
 
     for ci_b, start in enumerate(range(0, len(non_anchor_idx), CHUNK)):
@@ -614,7 +614,7 @@ for run_name, cfg in configs.items():
 
     # ── Class weights (inverse frequency, from train labels) ───
     counts = np.bincount(y_train, minlength=num_classes).astype(float)
-    cw     = torch.tensor(1.0 / (counts + 1e-6), dtype=torch.float)
+    cw     = torch.tensor(1.0 / np.sqrt(counts + 1e-6), dtype=torch.float)
     cw     = cw / cw.sum() * num_classes
 
     # ── Train ──────────────────────────────────────────────────
