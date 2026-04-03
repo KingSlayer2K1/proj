@@ -59,17 +59,17 @@ DISABLE_GPU  = True
 # Set to None to use the FULL dataset (238k rows).
 SAMPLE_SIZE  = None
 
-K_FEATURES   = 40       # use all features (MI selection drops DoS/DDoS discriminators)
-ADASYN_TARGET= 3000     # bring minority classes up to this count (increased)
+K_FEATURES   = 25       # MI top-k features
+ADASYN_TARGET= 3000     # bring minority classes up to this count
 N_ANCHORS    = 25_000   # global backbone: stratified sample of anchor nodes
 K_ANCHOR     = 15       # k-NN among anchor nodes (dense backbone)
 K_BRIDGE     = 5        # each non-anchor connects to k nearest anchors
-KNN_THRESH   = 0.50     # cosine similarity threshold (lowered for more edges)
-HIDDEN_DIM   = 128      # GNN hidden dimension (increased from 64)
+KNN_THRESH   = 0.50     # cosine similarity threshold
+HIDDEN_DIM   = 128      # GNN hidden dimension
 DROPOUT      = 0.3
-LR           = 0.0003
-MAX_EPOCHS   = 300      # more epochs for full dataset
-PATIENCE     = 40
+LR           = 0.001
+MAX_EPOCHS   = 200
+PATIENCE     = 25
 
 # ── Apply GPU / output-dir settings ──────────────────────────
 import sys
