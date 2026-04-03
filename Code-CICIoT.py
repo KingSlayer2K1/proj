@@ -615,10 +615,6 @@ for run_name, cfg in configs.items():
     # ── Class weights (inverse frequency, from train labels) ───
     counts = np.bincount(y_train, minlength=num_classes).astype(float)
     cw     = torch.tensor(1.0 / np.sqrt(counts + 1e-6), dtype=torch.float)
-    # DoS (index 3) is heavily confused with DDoS — boost its weight 2x
-    # so the model is penalised more for missing DoS samples
-    dos_idx = list(label_names).index('DoS')
-    cw[dos_idx] *= 2.0
     cw     = cw / cw.sum() * num_classes
 
     # ── Train ──────────────────────────────────────────────────
