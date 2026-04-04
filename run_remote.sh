@@ -19,7 +19,7 @@ tmux kill-session -t "$SESSION" 2>/dev/null || true
 
 # Start new detached tmux session
 tmux new-session -d -s "$SESSION" \
-    "source ~/.bashrc && cd '$SCRIPT_DIR' && python -u Code-CICIoT.py 2>&1 | tee '$LOG'"
+    "cd '$SCRIPT_DIR' && /DATA/shourya_2211mc14/miniforge3/bin/python -u Code-CICIoT.py 2>&1 | tee '$LOG'"
 
 echo ""
 echo "Training started in tmux session: $SESSION"
