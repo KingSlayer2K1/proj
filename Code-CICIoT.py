@@ -127,7 +127,12 @@ df = pd.read_csv(DATASET_PATH)
 df.columns = [c.replace(' ', '_') for c in df.columns]
 
 print(f"Full shape: {df.shape}")
-print(f"Full label distribution:\n{df['label'].value_counts()}")
+
+# Merge DoS into DDoS — both are flooding attacks with overlapping
+# flow-level features; treating them as one class removes the
+# hardest confusion boundary and is standard in IDS literature.
+df['label'] = df['label'].replace('DoS', 'DDoS')
+print(f"Full label distribution (DoS merged into DDoS):\n{df['label'].value_counts()}")
 
 # ── Optional stratified sample for fast runs ──────────────────
 if SAMPLE_SIZE is not None and SAMPLE_SIZE < len(df):
